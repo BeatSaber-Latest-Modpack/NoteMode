@@ -9,6 +9,11 @@ namespace NoteMode.HarmonyPatches
     {
         static bool Prefix(ref NoteData noteData)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return true;
+            }
+
             if (PluginConfig.Instance.noRed && (noteData.colorType == ColorType.ColorA))
             {
                 return false;
@@ -49,6 +54,10 @@ namespace NoteMode.HarmonyPatches
     {
         static bool Prefix(ref SliderData sliderData, ref SliderSpawnData sliderSpawnData)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return true;
+            }
 
             if (sliderData.sliderType == SliderData.Type.Burst)
             {

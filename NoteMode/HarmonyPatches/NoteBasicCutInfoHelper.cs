@@ -8,6 +8,11 @@ namespace NoteMode.HarmonyPatches
     {
         static void Postfix(ColorType colorType, ref bool saberTypeOK)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return;
+            }
+
             if (
                 PluginConfig.Instance.noRed ||
                 PluginConfig.Instance.noBlue ||

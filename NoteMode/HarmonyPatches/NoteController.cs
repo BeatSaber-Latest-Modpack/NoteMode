@@ -42,7 +42,7 @@ namespace NoteMode.HarmonyPatches
 
         static void Postfix(ref NoteData noteData, Transform ____noteTransform)
         {
-            if (!PluginConfig.Instance.isNotesScale)
+            if (GameModeState.IsMultiplayer || !PluginConfig.Instance.isNotesScale)
             {
                 return;
             }

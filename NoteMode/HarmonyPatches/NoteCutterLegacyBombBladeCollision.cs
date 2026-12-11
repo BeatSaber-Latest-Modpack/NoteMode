@@ -47,7 +47,7 @@ namespace NoteMode.HarmonyPatches
 
         private static bool Prefix(NoteCutter __instance, Saber saber)
         {
-            if (PluginConfig.Instance == null)
+            if (GameModeState.IsMultiplayer || PluginConfig.Instance == null)
             {
                 return true;
             }

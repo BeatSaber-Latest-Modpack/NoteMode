@@ -12,7 +12,7 @@ namespace NoteMode.HarmonyPatches
     {
         private static bool Prefix()
         {
-            if (PluginConfig.Instance == null || !PluginConfig.Instance.legacyBombBladeHitbox)
+            if (GameModeState.IsMultiplayer || PluginConfig.Instance == null || !PluginConfig.Instance.legacyBombBladeHitbox)
             {
                 return true;
             }
