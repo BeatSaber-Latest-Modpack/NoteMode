@@ -3,9 +3,9 @@
     "id": "NoteMode",
     "name": "NoteMode",
     "author": "nullponvr",
-    "version": "0.5.3",
+    "version": "0.5.3+modpack.1",
     "description": "NoteMode Modifiers",
-    "gameVersion": "1.40.4",
+    "gameVersion": "1.47.0",
     "dependsOn": {
         "BSIPA": "^4.3.5",
         "BeatSaberMarkupLanguage": "^1.12.3",

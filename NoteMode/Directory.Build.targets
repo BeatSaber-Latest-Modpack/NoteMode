@@ -5,12 +5,13 @@
   <PropertyGroup>
     <BuildTargetsVersion>2.0</BuildTargetsVersion>
     <!--Set this to true if you edit this file to prevent automatic updates-->
-    <BuildTargetsModified>false</BuildTargetsModified>
+    <BuildTargetsModified>true</BuildTargetsModified>
     <!--Output assembly path without extension-->
     <OutputAssemblyName>$(OutputPath)$(AssemblyName)</OutputAssemblyName>
     <!--Path to folder to be zipped. Needs to be relative to the project directory to work without changes to the 'BuildForCI' target.-->
     <ArtifactDestination>$(OutputPath)Final</ArtifactDestination>
-    <ErrorOnMismatchedVersions Condition="'$(Configuration)' == 'Release'">True</ErrorOnMismatchedVersions>
+    <!--Disabled: manifest uses a SemVer build suffix (x.x.x+modpack.N) that never matches AssemblyVersion.-->
+    <ErrorOnMismatchedVersions>False</ErrorOnMismatchedVersions>
   </PropertyGroup>
   <!--Build Targets-->
   <!--Displays a warning if BeatSaberModdingTools.Tasks is not installed.-->
