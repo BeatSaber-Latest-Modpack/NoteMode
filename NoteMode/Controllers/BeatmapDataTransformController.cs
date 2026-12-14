@@ -56,6 +56,8 @@ namespace NoteMode.Controllers
                 return;
             }
 
+            BeatmapDataLoaderCreateOrGetTransformedBeatmapDataAsync.NotesChanged = true;
+
             var beatmapObjectDataItems = this._beatmapData.allBeatmapDataItems.Where(x => x is BeatmapObjectData).Select(x => x as BeatmapObjectData).ToList();
 
             foreach (BeatmapObjectData beatmapObjectData in beatmapObjectDataItems)

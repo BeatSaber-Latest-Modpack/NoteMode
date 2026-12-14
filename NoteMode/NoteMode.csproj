@@ -176,6 +176,7 @@
   <ItemGroup>
     <Compile Include="Controllers\BeatmapDataTransformController.cs" />
     <Compile Include="HarmonyPatches\BeatmapDataTransformHelper.cs" />
+    <Compile Include="HarmonyPatches\BeatmapDataLoader.cs" />
     <Compile Include="HarmonyPatches\BeatmapObjectManager.cs" />
     <Compile Include="HarmonyPatches\ColorManager.cs" />
     <Compile Include="HarmonyPatches\NoteBasicCutInfoHelper.cs" />
