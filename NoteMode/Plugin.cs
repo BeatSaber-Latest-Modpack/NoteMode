@@ -31,7 +31,8 @@ namespace NoteMode
             Configuration.PluginConfig.Instance = conf.Generated<Configuration.PluginConfig>();
             Log.Debug("Logger initialized.");
             this.harmony = new Harmony(HarmonyId);
-            zenjector.Install<NoteModeGameInstaller>(Location.Player);
+            // Not installed in multiplayer: NoteMode is disabled there.
+            zenjector.Install<NoteModeGameInstaller>(Location.StandardPlayer | Location.CampaignPlayer);
             zenjector.Install<NoteModeMenuInstaller>(Location.Menu);
         }
 

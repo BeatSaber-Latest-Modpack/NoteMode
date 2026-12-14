@@ -13,7 +13,7 @@ namespace NoteMode.HarmonyPatches
 
         public static bool Prefix(ref ColorType type, ref Color __result)
         {
-            if (!Enable)
+            if (!Enable || GameModeState.IsMultiplayer)
             {
                 return true;
             }
@@ -44,6 +44,11 @@ namespace NoteMode.HarmonyPatches
     {
         static void Prefix(ref SaberType type)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return;
+            }
+
             if ((PluginConfig.Instance.noBlue || PluginConfig.Instance.oneColorRed) && type == SaberType.SaberB)
             {
                 type = SaberType.SaberA;
@@ -62,6 +67,11 @@ namespace NoteMode.HarmonyPatches
     {
         static void Prefix(ref SaberType type)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return;
+            }
+
             if ((PluginConfig.Instance.noBlue || PluginConfig.Instance.oneColorRed) && type == SaberType.SaberB)
             {
                 type = SaberType.SaberA;

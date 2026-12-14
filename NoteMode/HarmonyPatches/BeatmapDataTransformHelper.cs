@@ -16,6 +16,11 @@ namespace NoteMode.HarmonyPatches
         private static PluginConfig conf = PluginConfig.Instance;
         private static void Prefix(ref IReadonlyBeatmapData beatmapData)
         {
+            if (GameModeState.IsMultiplayer)
+            {
+                return;
+            }
+
             var copy = beatmapData.GetCopy();
 
 
