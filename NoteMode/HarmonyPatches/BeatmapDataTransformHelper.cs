@@ -42,14 +42,14 @@ namespace NoteMode.HarmonyPatches
                             if (conf.noArrow || conf.oneColorRed || conf.oneColorBlue)
                             {
                                 SliderData sliderDataAny = SliderUtil.CreateAnySliderData(noteData, nextNoteData, noteData.colorType);
-                                copy.AddBeatmapObjectDataInOrder(sliderDataAny);
+                                CustomJsonDataUtil.AddSlider(copy, sliderDataAny);
                             }
                             else
                             {
                                 if (nextNoteData.cutDirection != NoteCutDirection.Any && noteData.colorType == nextNoteData.colorType)
                                 {
                                     SliderData sliderData = SliderUtil.CreateSliderData(noteData, nextNoteData, noteData.colorType);
-                                    copy.AddBeatmapObjectDataInOrder(sliderData);
+                                    CustomJsonDataUtil.AddSlider(copy, sliderData);
                                 }
                             }
                         }
@@ -60,7 +60,7 @@ namespace NoteMode.HarmonyPatches
                             if (burstSliderData != null)
                             {
                                 noteData.ChangeToBurstSliderHead();
-                                copy.AddBeatmapObjectDataInOrder(burstSliderData);
+                                CustomJsonDataUtil.AddSlider(copy, burstSliderData);
                             }
                         }
                         

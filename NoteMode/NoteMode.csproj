@@ -95,6 +95,11 @@
       <Private>False</Private>
       <SpecificVersion>False</SpecificVersion>
     </Reference>
+    <Reference Include="CustomJSONData">
+      <HintPath>$(BeatSaberDir)\Plugins\CustomJSONData.dll</HintPath>
+      <Private>False</Private>
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
     <Reference Include="SongCore">
       <HintPath>$(BeatSaberDir)\Plugins\SongCore.dll</HintPath>
       <Private>False</Private>
@@ -195,6 +200,7 @@
     <Compile Include="Utilities\BeatmapUtil.cs" />
     <Compile Include="Utilities\CutDirectionUtil.cs" />
     <Compile Include="Utilities\ChainNotesUtil.cs" />
+    <Compile Include="Utilities\CustomJsonDataUtil.cs" />
     <Compile Include="Utilities\ReflectionUtil.cs" />
     <Compile Include="Utilities\SliderUtil.cs" />
     <Compile Include="Views\SettingTabViewsController.cs" />
